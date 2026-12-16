@@ -28,7 +28,6 @@ class _PosWebViewScreenState extends State<PosWebViewScreen> {
   String _webAppUrl = kDefaultWebAppUrl;
   String _fallbackBillIp = '';
   String _fallbackLabelIp = '';
-  String? _localIp;
   String _statusText = 'Sẵn sàng in LAN 9100';
   bool _statusIsError = false;
   bool _isLoading = true;
@@ -101,7 +100,6 @@ class _PosWebViewScreenState extends State<PosWebViewScreen> {
       _webAppUrl = url;
       _fallbackBillIp = billIp;
       _fallbackLabelIp = labelIp;
-      _localIp = localIp;
       _statusText = localIp != null
           ? 'Wi-Fi: $localIp · In LAN 9100'
           : 'Chưa thấy Wi-Fi LAN';
@@ -237,9 +235,6 @@ class _PosWebViewScreenState extends State<PosWebViewScreen> {
 
   Future<void> _openSettingsSheet() async {
     final localIp = await _printerService.getLocalIpv4Address();
-    if (mounted) {
-      setState(() => _localIp = localIp);
-    }
     if (!mounted) return;
 
     await showModalBottomSheet<void>(
